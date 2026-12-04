@@ -1,0 +1,801 @@
+
+@charset "UTF-8";
+
+body{
+    background-color: #f8f8f8;
+    color: #0e0e0e;
+}
+
+/* ----------------header-------------------- */
+
+header {
+    background-color: #0e0e0e;
+    height: 100px;
+}
+header .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 30px 0;
+    text-align: center;
+}
+header .nav .logo img {
+    width: 100px;
+}
+header .nav .gnb {
+    position: static;
+    display: flex;
+    width: 1200px;
+    justify-content: space-around;
+    color: #F8F8F8;
+    font-size: 16px;
+    align-items: center;
+}
+header .nav .gnb .kor img {
+    height: 18px;
+    margin-bottom: 5px;
+}
+header .nav .gnb > li {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #818181;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+header .nav .gnb > li:last-child {
+    border-right: none;
+}
+header .nav .gnb > li:hover{
+    cursor: pointer;
+}
+header .nav .gnb .eng {
+    font-family: "Cormorant Garamond", serif;
+    color: #c6c6c6;
+    line-height: 1.5;
+    text-align: center;
+    font-weight: 700;
+}
+header .nav .gnb .submenu {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    padding: 18px 0;
+    background-color: #f8f8f8;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50px);
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+    border-radius: 0 0 10% 10%;
+}
+header .nav .gnb > li:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-30px);
+    cursor: pointer;
+}
+header .nav .gnb .submenu li {
+    width: 100%;
+    padding: 7px 10px;
+    box-sizing: border-box;
+    position: relative;
+}
+header .nav .gnb > li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+header .nav .gnb > li:hover::after {
+    opacity: 1;
+}
+header .nav .gnb .submenu li a {
+    display: block;
+    color: #818181;
+    font-family: 'Hamlet', serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    transition: opacity 0.2s ease;
+}
+header .nav .gnb .submenu li:hover a {
+    color: #0e0e0e;
+    cursor: pointer;
+}
+header .nav .icon {
+    display: flex;
+    gap: 40px;
+}
+header .nav .icon img {
+    width: 25px;
+}
+
+/* ---------------------------main------------------------- */
+
+/* 섹션1 */
+.section1 {
+    width: 100%;
+}
+.section1-group {
+    width: 1400px;
+    margin: 0 auto;
+}
+.section1-main-title {
+    text-align: center;
+    padding-top: 200px;
+    font-size: 50px;
+}
+.section1-sub-title {
+    text-align: center;
+    margin-top: 140px;
+    font-size: 38px;
+}
+.section1-title-translation {
+    text-align: center;
+    font-size: 38px;
+}
+.section1-translation {
+    text-align: center;
+    font-size: 20px;
+    line-height: 30px;
+    margin-top: 60px;
+}
+.all-box {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+.floral-box,
+.citrus-box,
+.woody-box,
+.green-box {
+    position: relative;
+    border-right: 1px solid #000;
+    padding: 25px 25px 0 25px;
+    font-size: 16px;
+    cursor: pointer;
+    height: 600px;
+}
+.green-box {
+    border-right: none;
+}
+
+.floral-box::before,
+.citrus-box::before,
+.woody-box::before,
+.green-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s;
+    z-index: -1;
+}
+.floral-box:hover::before,
+.citrus-box:hover::before,
+.woody-box:hover::before,
+.green-box:hover::before {
+    transform: scaleX(1);
+    z-index: -1;
+}
+.floral-box::before {
+    background-color: #f7edee;
+}
+.citrus-box::before {
+    background-color: #fcf4e6;
+}
+.woody-box::before {
+    background-color: #eee9e0;
+}
+.green-box::before {
+    background-color: #eaf1ea;
+}
+.floral-img,
+.citrus-img,
+.Woody-img,
+.green-img {
+    width: 300px;
+    height: 250px;
+    display: block;
+}
+.floral-translation,
+.citrus-translation,
+.Woody-translation,
+.green-translation {
+    margin-top: 18px;
+    border-bottom: 1px solid #cccccce5;
+    padding-bottom: 25px;
+    line-height: 23px;
+}
+.floral_text,
+.green_text {
+    margin-top: 120px;
+}
+.citrus_text{
+    margin-top: 115px;
+}
+.Woody_text{
+    margin-top: 100px;
+}
+/* ------------------------섹션2------------------------------ */
+.section2{
+    width: 100%;
+    margin-top: 150px;
+}
+.section2-title{
+    text-align: center;
+    font-size: 45px;
+    font-weight: 600;
+}
+.section2-title-translation{
+    text-align: center;
+    margin-top: 10px;
+    font-size: 35px;
+}
+.section2-translation{
+    text-align: center;
+    font-size: 24px;
+    line-height: 35px;
+    margin: 80px 0;
+}
+.section2 .section2-bg{
+    width: 1000px;
+    height: 571px;
+    background-image: url(images/drawer.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    margin: 0 auto;
+    position: relative;
+}
+.section2 .section2-bg .button-box{
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+}
+.section2 .section2-bg .button-box > a{
+    color: #000;
+    text-decoration: none;
+}
+.section2 .section2-bg .button-box li{
+    position: absolute;
+    width: 280px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.section2 .section2-bg .button-box li p{
+    margin: 0;
+    text-align: center;
+    font-size: 24px;
+    line-height: 22px;
+    transition: opacity 0.5s ease;
+}
+.section2 .section2-bg .button-box li span{
+    color: #6b6b6b;
+    font-size: 18px;
+}
+.section2 .section2-bg .button-box li img{
+    width: 65px;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.section2 .section2-bg .button-box li:hover p{
+    opacity: 0;
+}
+.section2 .section2-bg .button-box li:hover img{
+    opacity: 1;
+}
+.section2 .section2-bg .button-box .Eau{
+    top: 137px;
+    left: 178px;
+}
+.section2 .section2-bg .button-box .Phil{
+    top: 137px;
+    right: 178px;
+}
+.section2 .section2-bg .button-box .Ilio{
+    top: 237px;
+    left: 178px;
+}
+.section2 .section2-bg .button-box .Fleur{
+    top: 237px;
+    right: 178px;
+}
+.section2 .section2-bg .button-box .LEau{
+    top: 337px;
+    left: 178px;
+}
+.section2 .section2-bg .button-box .Orph{
+    top: 337px;
+    right: 178px;
+}
+
+/* 섹션3 */
+.section3-title{
+    width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+.section3-title-top{
+    margin: 150px 0px 0px;
+    font-size: 40px;
+    font-weight: 600;
+}
+.section3-translation{
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+.section3-title-txt{
+    font-size: 24px;
+    line-height: 25px;
+}
+
+.season{
+    width: 1200px;
+    margin:230px auto 150px;
+    display: flex;
+    align-items: center;
+}
+.season-txt{
+    width: 380px;
+    height: 350px;
+    margin-right: 80px;
+    text-align: center;
+    position: relative;
+}
+.txt-box{
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+.season-txt .season-title{
+    font-size: 35px;
+    margin-bottom: 35px;
+    font-weight: 500;
+}
+.season-txt .season-title span{
+    color: #6b6b6b;
+    margin-top: 15px;
+    font-weight: 300;
+    
+}
+.season-txt .description{
+    line-height: 25px;
+    font-size: 16px;
+    font-weight: 300;
+}
+.txt-default{
+    opacity: 1;
+}
+.season:has(.season-button li:hover) .txt-default{
+    opacity: 0;
+}
+.season:has(.btn-spring:hover) .txt-spring{
+    opacity: 1;
+}
+.season:has(.btn-summer:hover) .txt-summer{
+    opacity: 1;
+}
+.season:has(.btn-fall:hover) .txt-fall{
+    opacity: 1;
+}
+.season:has(.btn-winter:hover) .txt-winter{
+    opacity: 1;
+}
+
+/* 원형 이미지 전환 */
+.circle-wrap{
+    position: relative;
+    width: 504px;
+    height: 504px;
+}
+.season-circle{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 504px;
+    height: 504px;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out; 
+}
+.circle-default{
+    opacity: 1;
+}
+.season:has(.season-button li:hover) .circle-default{
+    opacity: 0;
+}
+.season:has(.btn-spring:hover) .circle-spring{
+    opacity: 1;
+}
+.season:has(.btn-summer:hover) .circle-summer{
+    opacity: 1;
+}
+.season:has(.btn-fall:hover) .circle-fall{
+    opacity: 1;
+}
+.season:has(.btn-winter:hover) .circle-winter{
+    opacity: 1;
+}
+
+/* 좌측 버튼 */
+.season-button{
+    position: relative;
+}
+.spring{
+    position: absolute;
+    bottom: 128px;
+    left: -83px;
+}
+.summer{
+    position: absolute;
+    bottom: -55px;
+    left: 5px;
+}
+.fall{
+    position: absolute;
+    bottom: -313px;
+    left: -32px;
+}
+.winter{
+    position: absolute;
+    bottom: -470px;
+    left: -150px;
+}
+.season-button{
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.season-button li{
+    cursor: pointer;
+}
+.spring-hover,.summer-hover,.fall-hover,.winter-hover{
+    display: none;
+}
+.spring,.summer,.fall,.winter{
+    display: block;
+}
+.btn-spring:hover .spring,.btn-summer:hover .summer,.btn-fall:hover .fall,.btn-winter:hover .winter{
+    display: none;
+}
+.btn-spring:hover .spring-hover,.btn-summer:hover .summer-hover,.btn-fall:hover .fall-hover,.btn-winter:hover .winter-hover{
+    display: block;
+}
+.spring-hover{
+    position: absolute;
+    bottom: 120px;
+    left: -95px;
+}
+.summer-hover{
+    position: absolute;
+    bottom: -75px;
+    left: 0px;
+}
+.fall-hover{
+    position: absolute;
+    bottom: -350px;
+    left: -40px;
+}
+.winter-hover{
+    position: absolute;
+    bottom: -515px;
+    left: -160px;
+}
+.spring-txt{
+    position: absolute;
+    bottom: 234px;
+    left: 30px;
+    z-index: 100;
+    color: #fff;
+    font-size: 2em;
+    font-weight: 500;
+}
+.summer-txt{
+    width: 80px;
+    position: absolute;
+    bottom: 30px;
+    left: 100px;
+    z-index: 99;
+    color: #fff;
+    font-size: 2em;
+    font-weight: 500;
+}
+.fall-txt{
+    width: 80px;
+    position: absolute;
+    bottom: -170px;
+    left: 65px;
+    z-index: 98;
+    color: #fff;
+    font-size: 2em;
+    font-weight: 500;
+}
+.winter-txt{
+    width: 90px;
+    position: absolute;
+    bottom: -320px;
+    left: -80px;
+    z-index: 97;
+    color: #fff;
+    font-size: 2em;
+    font-weight: 500;
+}
+
+/* ----------------------섹션4--------------------------------------- */
+.section4{
+    margin-bottom: 150px;
+}
+.tit-area{
+    margin: 400px auto 100px;
+    text-align: center;
+    font-size: 40px;
+}
+.tit-area .you-kor{
+    font-weight: 600;
+}
+.you-description{
+    font-weight: 400;
+}
+.all-img{
+    display: flex;
+    width: 1300px;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+.left-img img{
+    width: 600px;
+}
+
+.right-img .top,
+.right-img .bottom{
+    display: flex;
+    gap: 50px;
+}
+.right-img .top li,
+.right-img .bottom li{
+    border: 1px solid #cacaca;
+    padding: 30px;
+    margin-bottom: 50px;
+    width: 220px;
+    height: 313px;
+}
+.right-img .top li,
+.right-img .bottom li {
+    cursor: pointer;
+}
+.right-img .top li:hover .p-hover,
+.right-img .bottom li:hover .p-hover{
+    display: block;
+}
+.right-img .top li img,
+.right-img .top li h6,
+.right-img .top li p,
+.right-img .bottom li img,
+.right-img .bottom li h6,
+.right-img .bottom li p{
+    width: 220px;
+    margin: 0 auto;    
+}
+.right-img .top li:nth-child(2) img{
+    width: 205px;
+}
+.right-img .top li img,
+.right-img .bottom li img{
+    margin-bottom: 15px;
+}
+.right-img .top li h6,
+.right-img .bottom li h6{
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: 600;
+}
+.right-img .top li:nth-child(1):hover h6{
+    color: #627a81;
+}
+.right-img .top li:nth-child(2):hover h6{
+    color: #a3986f;
+}
+.right-img .bottom li:nth-child(1):hover h6{
+    color: #8a6f6c;
+}
+.right-img .bottom li:nth-child(2):hover h6{
+    color: #ab778d;
+}
+.p-hover {
+    color: #6b6b6b;
+    font-weight: 300;
+    line-height: 1.3;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    text-align: center;
+}
+.right-img .top li:hover .p-hover,
+.right-img .bottom li:hover .p-hover {
+    opacity: 1;
+    visibility: visible;
+}
+.right-img .top li:hover h6,
+.right-img .bottom li:hover h6{
+    font-weight: 800;
+}
+
+
+
+/* ---------------------------------푸터 ---------------------------*/
+footer{
+    width: 100%;
+    overflow: hidden;
+}
+.footer-bg{
+    position: relative;
+    width: 100%;
+    height: 550px;
+    background-image: url(images/footer-b.png);
+    background-repeat: no-repeat;
+    padding-top: 50px;
+}
+.footer-bg .logo{
+    margin: 0 auto;
+    width: 200px;
+}
+.footer-bg .logo img{
+    display: block;
+    width: 100%;
+}
+.footer-bg .foot-left{
+    position: absolute;
+    left: 250px;
+    top: 180px;
+    width: 550px;
+    height: 500px;
+}
+.footer-bg .foot-left img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.footer-bg .foot-center{
+    position: absolute;
+    left: 20%;
+    top: 400px;
+    width: 280px;
+    text-align: center;
+}
+.footer-bg .foot-center p{
+    font-size: 18px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    color: #c6c6c6;
+}
+.footer-bg .foot-center span{
+    font-family: "Nanum Myeongjo";
+    font-weight: 600;
+    color: #c6c6c6;
+    line-height: 1.3;
+}
+.footer-bg .foot-center .button-bk{
+    background-color: #0e0e0e;
+    width: 180px;
+    height: 70px;
+    margin: 0 auto;
+    text-align: center;
+    border: 1px solid #c6c6c6;
+    box-sizing: border-box;
+    margin-top: 50px;
+}
+.footer-bg .foot-center .button-bk .white-line{
+    background-color: #0e0e0e;
+    border: 1px solid #c6c6c6;
+    width: 165px;
+    height: 47px;
+    margin: 5px auto 0;
+    padding-top: 10px;
+}
+.footer-bg .foot-center .button-bk .white-line a{
+    color: #c6c6c6;
+}
+.footer-bg .foot-center .button-bk .white-line p{
+    font-size: 16px;
+    line-height: 1.2;
+}
+.footer-bg .foot-right{
+    position: absolute;
+    right: 15%;
+    top: 250px;
+    width: 600px;
+    text-align: right;
+}
+.footer-bg .foot-right .sns{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 50px;
+}
+.footer-bg .foot-right .sns li{
+    width: 30px;
+    height: 30px;
+}
+.footer-bg .foot-right .sns img{
+    width: 100%;
+    height: 100%;
+}
+.footer-bg .foot-right .footer-links{
+    display: flex;
+    justify-content: flex-end;
+    gap: 90px;
+}
+.footer-bg .foot-right .footer-links .link-box{
+    width: 250px;
+}
+.footer-bg .foot-right .footer-links .link-box .footer-tit{
+    margin-bottom: 30px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #c6c6c6;
+}
+.footer-bg .foot-right .footer-links .link-box li{
+    margin-bottom: 14px;
+    font-weight: 500;
+}
+.footer-bg .foot-right .footer-links .legal li{
+    margin-bottom: 30px;
+}
+.footer-bg .foot-right .footer-links .link-box a{
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #c6c6c6;
+}
+.footer-bg .foot-right .footer-links .link-box a:hover{
+    color: #6b6b6b;
+}
+/* 버튼 */
+.button-bk {
+    cursor: pointer;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+.button-bk .white-line a {
+    display: block;
+}
+.button-bk:hover {
+    transform: translateY(-6px);
+}

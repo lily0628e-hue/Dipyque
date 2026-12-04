@@ -1,0 +1,810 @@
+@charset "UTF-8";
+
+body{
+    background-color: #f8f8f8;
+    color: #0e0e0e;
+}
+
+
+/* ----------------header-------------------- */
+
+header {
+    background-color: #0e0e0e;
+    height: 100px;
+}
+header .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 30px 0;
+    text-align: center;
+}
+header .nav .logo img {
+    width: 100px;
+}
+header .nav .gnb {
+    position: static;
+    display: flex;
+    width: 1200px;
+    justify-content: space-around;
+    color: #F8F8F8;
+    font-size: 16px;
+    align-items: center;
+}
+header .nav .gnb .kor img {
+    height: 18px;
+    margin-bottom: 5px;
+}
+header .nav .gnb > li {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #818181;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+header .nav .gnb > li:last-child {
+    border-right: none;
+}
+header .nav .gnb > li:hover{
+    cursor: pointer;
+}
+header .nav .gnb .eng {
+    font-family: "Cormorant Garamond", serif;
+    color: #c6c6c6;
+    line-height: 1.5;
+    text-align: center;
+    font-weight: 700;
+}
+header .nav .gnb .submenu {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    padding: 18px 0;
+    background-color: #f8f8f8;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50px);
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+    border-radius: 0 0 10% 10%;
+}
+header .nav .gnb > li:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-30px);
+    cursor: pointer;
+}
+header .nav .gnb .submenu li {
+    width: 100%;
+    padding: 7px 10px;
+    box-sizing: border-box;
+    position: relative;
+}
+header .nav .gnb > li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+header .nav .gnb > li:hover::after {
+    opacity: 1;
+}
+header .nav .gnb .submenu li a {
+    display: block;
+    color: #818181;
+    font-family: 'Hamlet', serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    transition: opacity 0.2s ease;
+}
+header .nav .gnb .submenu li:hover a {
+    color: #0e0e0e;
+    cursor: pointer;
+}
+header .nav .icon {
+    display: flex;
+    gap: 40px;
+}
+header .nav .icon img {
+    width: 25px;
+}
+
+/* ---------------------------main------------------------- */
+main{
+    width: 100%;
+}
+.main-banner {
+    width: 500px;
+    height: 750px;
+    margin: 0 auto;
+    padding: 100px 0;
+    position: relative;
+}
+.main-banner > img{
+    width: 500px;
+    position: absolute;
+    top: 100px;
+    left: 0;
+    display: block;
+}
+.main-banner > img:first-child{
+    animation: mainVisual1 10s infinite;
+}
+.main-banner > img:nth-child(2){
+    animation: mainVisual2 10s infinite;
+}
+@keyframes mainVisual1{
+    0%{
+        opacity: 1;
+    }
+    45%{
+        opacity: 1;
+    }
+    50%{
+        opacity: 0;
+    }
+    95%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+@keyframes mainVisual2{
+    0%{
+        opacity: 0;
+    }
+    45%{
+        opacity: 0;
+    }
+    50%{
+        opacity: 1;
+    }
+    95%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+    }
+}
+.main-banner .button-area{
+    width: 460px;
+    margin: 0 auto;
+    display: flex;
+    position: absolute;
+    top: 720px;
+    left: 15px;
+    gap: 40px;
+    justify-content: space-between;
+}
+.main-banner .button-area .button-bk{
+    background-color: #0e0e0e;
+    height: 55px;
+    line-height: 43px;
+    text-align: center;
+    border: 1px solid #e4e4e4;
+    box-sizing: border-box;
+}
+.main-banner .button-area .summer{
+    width: 220px;
+}
+.main-banner .button-area .scent{
+    width: 180px;
+}
+.main-banner .button-area .button-bk .white-line{
+    background-color: #0e0e0e;
+    border: 1px solid #e4e4e4;
+    height: 39px;
+    margin: 0 auto;
+    margin-top: 6px;
+}
+.main-banner .button-area .summer .white-line{
+    width: 202px;
+}
+.main-banner .button-area .scent .white-line{
+    width: 162px;
+}
+.main-banner .button-area .button-bk .white-line a{
+    color: #f8f8f8;
+    font-size: 18px;
+}
+/* --------------------------section common---------------------------------- */
+.main-tit{
+    font-size: 45px;
+    font-weight: 600;
+    margin-top: 50px;
+    margin-bottom: 10px;
+}
+.sub-tit{
+    font-size: 30px;
+    color: #545454;
+    margin-bottom: 100px;
+    font-weight: 500;
+}
+/* ------------------------new-season------------------------------------ */
+.new-season{
+    width: 1460px;
+    margin: 0 auto;
+    position: relative;
+}
+.new-season .orange-ill{
+    position: absolute;
+    top: -80px;
+    left: -230px;
+}
+.new-season .orange-ill img{
+    width: 300px;
+}
+.new-season .season-tit{
+    text-align: center;
+}
+.new-season .season-tit h4{
+    font-size: 30px;
+    border-bottom: 1px solid #545454 ;
+    width: 300px;
+    padding-bottom: 10px;
+    margin: 0 auto;
+}
+.new-season .season-perfume{
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+.new-season .season-perfume li .season-img img{
+    width: 180px;
+    margin-bottom: 30px;
+    transition: transform 0.4s ease;
+}
+.new-season .season-perfume li:hover .season-img img{
+    transform: scale(1.06);
+}
+.new-season .season-perfume li .season-txt h5,
+.new-season .season-perfume li .season-txt h6{
+    font-size: 22px;
+    text-align: center;
+}
+.new-season .season-perfume li .season-txt h5{
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 5px;
+}
+.new-season .season-perfume li .season-txt h6{
+    font-weight: 600;
+    color: #333333;
+}
+.new-season .button-bk{
+    background-color: #0e0e0e;
+    width: 182px;
+    height: 55px;
+    margin: 0 auto;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #e4e4e4;
+    box-sizing: border-box;
+    margin-top: 50px;
+    transition: 
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+    cursor: pointer;
+}
+.new-season .button-bk .white-line{
+    background-color: #0e0e0e;
+    border: 1px solid #e4e4e4;
+    width: 168px;
+    height: 40px;
+    margin: 0 auto;
+    margin-top: 5px;
+}
+.new-season .button-bk .white-line a{
+    color: #f8f8f8;
+    font-size: 18px;
+}
+.new-season .button-bk:hover{
+    transform: translateY(-6px);
+}
+/* -------------------------bestsellers------------------------------- */
+.bestsellers{
+    width: 100%;
+    padding: 120px 0;
+    overflow: hidden;
+    position: relative;
+}
+.bestsellers .fig-ill{
+    position: absolute;
+    top: 0px;
+    right: 0;
+}
+.bestsellers .fig-ill img{
+    width: 300px;
+}
+.bestsellers-tit{
+    text-align: center;
+    margin-bottom: 60px;
+}
+.bestsellers-tit h2{
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.bestsellers-tit h3{
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+.best-container{
+    width: 100%;
+    max-width: 1200px;
+    height: 450px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.best-viewport{
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.best-list-show,
+.best-carousel{
+    display: contents;
+    list-style: none;
+}
+.best-item{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 240px;
+    transform:
+        translate(-50%, -50%)
+        scale(0.7);
+    opacity: 0;
+    transition:
+        transform 0.7s ease,
+        opacity 0.5s ease;
+    pointer-events: none;
+}
+.best-item a{
+    display: block;
+    color: #333;
+    text-align: center;
+}
+.best-item img{
+    width: 100%;
+    display: block;
+}
+.best-name{
+    margin-top: 15px;
+}
+.best-name h4{
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+.best-name p{
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: #777;
+}
+.best-item.left{
+    opacity: 1;
+    transform:
+        translate(-190%, -50%)
+        scale(0.8);
+    z-index: 2;
+    pointer-events: auto;
+}
+.best-item.active{
+    opacity: 1;
+    transform:
+        translate(-50%, -50%)
+        scale(1.15);
+    z-index: 5;
+    pointer-events: auto;
+}
+.best-item.active h4{
+    font-size: 24px;
+}
+.best-item.active p{
+    font-size: 20px;
+}
+.best-item.right{
+    opacity: 1;
+    transform:
+        translate(90%, -50%)
+        scale(0.8);
+    z-index: 2;
+    pointer-events: auto;
+}
+.best-prev,
+.best-next{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10;
+    color: #a5a5a5;
+    transition: 0.3s;
+}
+.best-prev{
+    left: 20px;
+}
+.best-next{
+    right: 20px;
+}
+.best-prev:hover,
+.best-next:hover{
+    color: #0e0e0e;
+    transform:
+        translateY(-50%)
+        scale(1.2);
+}
+.bestsellers .button-bk{
+    background-color: #0e0e0e;
+    width: 220px;
+    height: 55px;
+    margin: 0 auto;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #e4e4e4;
+    box-sizing: border-box;
+    margin-top: 50px;
+}
+.bestsellers .button-bk .white-line{
+    background-color: #0e0e0e;
+    border: 1px solid #e4e4e4;
+    width: 205px;
+    height: 40px;
+    margin: 0 auto;
+    margin-top: 5px;
+}
+.bestsellers .button-bk .white-line a{
+    color: #f8f8f8;
+    font-size: 18px;
+}
+/* -----------------------------gift-------------------------------- */
+.gift{
+    width: 1460px;
+    margin: 0 auto;
+    position: relative;
+    text-align: center;
+}
+.gift .tree-ill{
+    position: absolute;
+    top: -200px;
+    left: -220px;
+}
+.gift .gift-tit{
+    margin-bottom: -50px;
+}
+.gift .gift-img{
+    position: relative;
+    width: 1100px;
+    margin: 0 auto;
+    z-index: 5;
+}
+.gift .gift-img img{
+    width: 100%;
+    display: block;
+}
+.gift .gift-ani img{
+    position: absolute;
+    width: 150px;
+    transform-origin: bottom center;
+}
+.gift .gift-ani img:nth-child(1){
+    width: 230px;
+    right: 300px;
+    top: -10px;
+    z-index: 1;
+}
+.gift .gift-ani img:nth-child(2){
+    width: 200px;
+    left: 120px;
+    top: 250px;
+    z-index: 1;
+}
+.gift .gift-ani img:nth-child(3){
+    width: 300px;
+    right: 150px;
+    bottom: 200px;
+    z-index: 10;
+}
+.gift .gift-ani img:nth-child(4){
+    width: 170px;
+    left: 480px;
+    bottom: 180px;
+    z-index: 10;
+}
+.gift .gift-visual:hover .gift-ani img:nth-child(1){
+    animation: flower-sway1 2.5s ease-in-out infinite;
+}
+.gift .gift-visual:hover .gift-ani img:nth-child(2){
+    animation: flower-sway2 3s ease-in-out infinite;
+}
+.gift .gift-visual:hover .gift-ani img:nth-child(3){
+    animation: flower-sway3 2.8s ease-in-out infinite;
+}
+.gift .gift-visual:hover .gift-ani img:nth-child(4){
+    animation: flower-sway4 3.2s ease-in-out infinite;
+}
+@keyframes flower-sway1 {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+}
+@keyframes flower-sway2 {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-6deg);
+    }
+}
+@keyframes flower-sway3 {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-6deg);
+    }
+}
+@keyframes flower-sway4 {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(10deg);
+    }
+}
+.gift .gift-txt p{
+    font-size: 18px;
+    line-height: 1.5;
+    margin-top: 20px;
+    font-weight: 300;
+}
+.gift .gift-txt p span{
+    font-family: "Cormorant Garamond";
+    font-weight: 600;
+    font-size: 20px;
+}
+.gift .button-bk{
+    background-color: #0e0e0e;
+    width: 182px;
+    height: 55px;
+    margin: 0 auto;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #e4e4e4;
+    box-sizing: border-box;
+    margin-top: 50px;
+}
+.gift .button-bk .white-line{
+    background-color: #0e0e0e;
+    border: 1px solid #e4e4e4;
+    width: 168px;
+    height: 40px;
+    margin: 0 auto;
+    margin-top: 5px;
+}
+.gift .button-bk .white-line a{
+    color: #f8f8f8;
+    font-size: 18px;
+}
+/* -------------------------------story--------------------------- */
+.story{
+    width: 100%;
+    background-color: #0e0e0e;
+    color: #f8f8f8;
+    margin-top: 150px;
+}
+.story .story-box{
+    width: 1460px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 50px;
+}
+.story .story-box .bg-img{
+    background-image: url(images/story.jpg);
+    width: 1000px;
+    height: 1050px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    margin: 0 auto;
+}
+.story .story-box .bg-img h2{
+    margin-bottom: 400px;
+}
+.story .story-box .bg-img .story-txt p{
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-top: 50px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.842);
+}
+.story .button-bk{
+    background-color: #0e0e0e;
+    width: 250px;
+    height: 55px;
+    margin: 0 auto;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #e4e4e4;
+    box-sizing: border-box;
+    margin-top: 70px;
+}
+.story .button-bk .white-line{
+    background-color: #0e0e0e;
+    border: 1px solid #e4e4e4;
+    width: 235px;
+    height: 40px;
+    margin: 0 auto;
+    margin-top: 5px;
+}
+.story .button-bk .white-line a{
+    color: #f8f8f8;
+    font-size: 18px;
+}
+/* ------------------------------------ footer ----------------------------- */
+footer{
+    width: 100%;
+    overflow: hidden;
+    background-color: #0e0e0e;
+}
+.footer-bg{
+    position: relative;
+    width: 100%;
+    height: 550px;
+    background-image: url(images/footer-w.png);
+    background-repeat: no-repeat;
+    padding-top: 50px;
+}
+.footer-bg .logo{
+    margin: 0 auto;
+    width: 200px;
+}
+.footer-bg .logo img{
+    display: block;
+    width: 100%;
+}
+.footer-bg .foot-left{
+    position: absolute;
+    left: 250px;
+    top: 180px;
+    width: 550px;
+    height: 500px;
+}
+.footer-bg .foot-left img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.footer-bg .foot-center{
+    position: absolute;
+    left: 20%;
+    top: 400px;
+    width: 280px;
+    text-align: center;
+}
+.footer-bg .foot-center p{
+    font-size: 18px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+.footer-bg .foot-center span{
+    font-family: "Nanum Myeongjo";
+    font-weight: 600;
+    color: #0e0e0e;
+    line-height: 1.3;
+}
+.footer-bg .foot-center .button-bk{
+    background-color: #0e0e0e;
+    width: 180px;
+    height: 70px;
+    margin: 0 auto;
+    text-align: center;
+    border: 1px solid #e4e4e4;
+    box-sizing: border-box;
+    margin-top: 50px;
+}
+.footer-bg .foot-center .button-bk .white-line{
+    background-color: #0e0e0e;
+    border: 1px solid #e4e4e4;
+    width: 165px;
+    height: 45px;
+    margin: 5px auto 0;
+    padding-top: 10px;
+}
+.footer-bg .foot-center .button-bk .white-line a{
+    color: #f8f8f8;
+}
+.footer-bg .foot-center .button-bk .white-line p{
+    font-size: 16px;
+    line-height: 1.2;
+}
+.footer-bg .foot-right{
+    position: absolute;
+    right: 15%;
+    top: 250px;
+    width: 600px;
+    text-align: right;
+}
+.footer-bg .foot-right .sns{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 50px;
+}
+.footer-bg .foot-right .sns li{
+    width: 30px;
+    height: 30px;
+}
+.footer-bg .foot-right .sns img{
+    width: 100%;
+    height: 100%;
+}
+.footer-bg .foot-right .footer-links{
+    display: flex;
+    justify-content: flex-end;
+    gap: 90px;
+}
+.footer-bg .foot-right .footer-links .link-box{
+    width: 250px;
+}
+.footer-bg .foot-right .footer-links .link-box .footer-tit{
+    margin-bottom: 30px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+.footer-bg .foot-right .footer-links .link-box li{
+    margin-bottom: 14px;
+    font-weight: 500;
+}
+.footer-bg .foot-right .footer-links .legal li{
+    margin-bottom: 30px;
+}
+.footer-bg .foot-right .footer-links .link-box a{
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+.footer-bg .foot-right .footer-links .link-box a:hover{
+    color: #6b6b6b;
+}
+/* 버튼 */
+.button-bk {
+    cursor: pointer;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+.button-bk .white-line a {
+    display: block;
+}
+.button-bk:hover {
+    transform: translateY(-6px);
+}

@@ -1,0 +1,776 @@
+@charset "UTF-8";
+
+body{
+    background-color: #f8f8f8;
+    color: #0e0e0e;
+}
+
+
+/* ----------------header-------------------- */
+
+header {
+    background-color: #0e0e0e;
+    height: 100px;
+}
+header .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    text-align: center;
+    padding: 30px 0;
+}
+header .nav .logo img {
+    width: 100px;
+}
+header .nav .gnb {
+    position: static;
+    display: flex;
+    width: 1200px;
+    justify-content: space-around;
+    color: #F8F8F8;
+    font-size: 16px;
+    align-items: center;
+}
+header .nav .gnb .kor img {
+    height: 18px;
+    margin-bottom: 5px;
+}
+header .nav .gnb > li {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #818181;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+header .nav .gnb > li:last-child {
+    border-right: none;
+}
+header .nav .gnb > li:hover{
+    cursor: pointer;
+}
+header .nav .gnb .eng {
+    font-family: "Cormorant Garamond", serif;
+    color: #c6c6c6;
+    line-height: 1.5;
+    text-align: center;
+    font-weight: 700;
+}
+header .nav .gnb .submenu {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    padding: 18px 0;
+    background-color: #f8f8f8;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50px);
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+    border-radius: 0 0 10% 10%;
+}
+header .nav .gnb > li:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-30px);
+    cursor: pointer;
+}
+header .nav .gnb .submenu li {
+    width: 100%;
+    padding: 7px 10px;
+    box-sizing: border-box;
+    position: relative;
+}
+header .nav .gnb > li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+header .nav .gnb > li:hover::after {
+    opacity: 1;
+}
+header .nav .gnb .submenu li a {
+    display: block;
+    color: #818181;
+    font-family: 'Hamlet', serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    transition: opacity 0.2s ease;
+}
+header .nav .gnb .submenu li:hover a {
+    color: #0e0e0e;
+    cursor: pointer;
+}
+header .nav .icon {
+    display: flex;
+    gap: 40px;
+}
+header .nav .icon img {
+    width: 25px;
+}
+/* -------------------------섹션1hero------------------------------------- */
+main .hero {
+    width: 100%;
+    height: 870px;
+    background-image: url(images/main-bg.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    padding-top: 80px;
+    overflow: hidden;
+}
+.hero .hero-left {
+    margin-left: 130px;
+    position: relative;
+    width: 950px;
+}
+.hero .hero-left .hero-main,
+.hero .hero-left .hero-main2 {
+    width: 850px;
+    height: 500px;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.hero .hero-left .hero-main {
+    opacity: 1;
+    animation: hero-image1 8s ease-in-out infinite;
+}
+.hero .hero-left .hero-main2 {
+    opacity: 0;
+    animation: hero-image2 8s ease-in-out infinite;
+}
+@keyframes hero-image1 {
+    0%,
+    40% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50%,
+    90% {
+        opacity: 0;
+        transform: scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes hero-image2 {
+    0%,
+    40% {
+        opacity: 0;
+        transform: scale(1.02);
+    }
+    50%,
+    90% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.02);
+    }
+}
+.hero .hero-left .main-text {
+    width: 900px;
+    position: relative;
+    padding-top: 500px;
+    z-index: 2;
+    color: #f0a257;
+    margin-top: 50px;
+}
+.hero .hero-left .main-text .main-tit{
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.hero .hero-left .main-text h2 {
+    font-weight: 600;
+    font-size: 60px;
+}
+.hero .hero-left .main-text span {
+    font-family: "CormorantGaramondItalic",serif;
+    font-weight: 600;
+    font-size: 45px;
+}
+.hero .hero-left .main-text p {
+    font-weight: 300;
+    font-size: 24px;
+    color: #0e0e0e;
+    margin-top: 20px;
+}
+.hero .hero-right{
+    position: relative;
+}
+.hero .hero-right .hero-img .EaudesSens{
+    position: absolute;
+    bottom: 250px;
+    right: -300px;
+}
+.hero .hero-right .hero-img .hero-sub{
+    width: 380px;
+    height: 500px;
+    margin-top: 50px;
+    position: absolute;
+    bottom: 130px;
+    right: -700px;
+}
+.hero .hero-right .hero-img .hero-flower{
+    width: 180px;
+    height: 150px;
+    position: absolute;
+    top: 90px;
+    right: -400px;
+    transition: transform 0.3s ease;
+}
+.hero .hero-right .hero-img .hero-flower {
+    transform-origin: 50% 100%;
+}
+.hero:hover .hero-right .hero-img .hero-flower {
+    animation: orange-sway 4s ease-in-out infinite;
+}
+
+/* -------------------히어로 끝 섹션2 구매창 시작----------------------- */
+main .middle{
+    margin-top: 100px;
+}
+.middle .purchase{
+    display: flex;
+    justify-content: space-between;
+    width: 1350px;
+    margin: 0 auto;
+    gap: 60px;
+}
+.middle .purchase .md-arch{
+    position: relative;
+    cursor: pointer;
+}
+.middle .purchase .md-arch .arch{
+    position: absolute;
+    bottom: 1px;
+    left: 25px;
+    transition: opacity 1s ease;
+    opacity: 1;
+    animation: imageChangeFirst 4s ease-in-out infinite;
+}
+.middle .purchase .md-arch .arch-hover{
+    position: absolute;
+    bottom: 1px;
+    left: 25px;
+    opacity: 0;
+    animation: imageChange 4s ease-in-out infinite;
+}
+@keyframes imageChangeFirst {
+    0%, 40% {
+        opacity: 1;
+    }
+
+    50%, 90% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes imageChange {
+    0%, 40% {
+        opacity: 0;
+    }
+
+    50%, 90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+.middle .purchase .purchase-text .md-text{
+    color: #0e0e0e;
+}
+.middle .purchase .purchase-text .md-text .md-tit h2{
+    font-size: 45px;
+}
+.middle .purchase .purchase-text .md-text .md-tit h3{
+    font-size: 30px;
+    color: #545454;
+    font-weight: 500;
+    margin-top: 30px;
+}
+.middle .purchase .purchase-text .md-text .md-tit h4{
+    font-size: 18px;
+    color: #545454;
+    font-weight: 500;
+    margin-top: 10px;
+}
+.middle .purchase .purchase-text .md-text .md-tit span{
+    font-family: "Cormorant Garamond";
+    margin-left: 15px;
+}
+.middle .purchase .purchase-text .md-img img{
+    margin: 80px 30px 80px 0;
+}
+.middle .purchase .purchase-text p{
+    font-size: 20px;
+    color: #545454;
+    line-height: 1.5;
+    font-weight: 300;
+}
+.middle .purchase .icon{
+    display: flex;
+    justify-content: space-around;
+    margin: 88px 0 20px;
+}
+.middle .purchase .icon img{
+    width: 28px;
+    cursor: pointer;
+}
+.middle .purchase .icon img:nth-child(1){
+    margin-left: -7px;
+    transition: all 0.3s;
+}
+.middle .purchase .icon img:nth-child(2){
+    margin-left: 12px;
+    transition: all 0.3s;
+}
+.middle .purchase .icon img:nth-child(3){
+    margin-left: 18px;
+    transition: all 0.3s;
+}
+.middle .purchase .icon img:nth-child(1):hover{
+    scale: 1.15;
+}
+.middle .purchase .icon img:nth-child(2):hover{
+    scale: 1.15;
+}
+.middle .purchase .icon img:nth-child(3):hover{
+    scale: 1.15;
+}
+/* ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ섹션2 버튼ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ */
+main .middle .purchase .purchase-text .button-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.middle .purchase .purchase-text .button-wrap .button-bk {
+    background-color: #0e0e0e;
+    width: 182px;
+    height: 50px;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #c6c6c6;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+.middle .purchase .purchase-text .button-wrap .button-bk .white-line {
+    background-color: #0e0e0e;
+    border: 1px solid #c6c6c6;
+    width: 170px;
+    height: 35px;
+    line-height: 35px;
+    margin: 5px auto 0;
+}
+.middle .purchase .purchase-text .button-wrap .button-bk .white-line a {
+    color: #f8f8f8;
+    font-size: 18px;
+    font-weight: 500;
+}
+.middle .purchase .purchase-text .button-wrap .button-bk:hover {
+    transform: translateY(-6px);
+}
+/* -------------------------ㅡㅡㅡㅡㅡㅡㅡㅡ섹션3 content------------------------------ */
+main .content{
+    width: 1440px;
+    margin: 0 auto;
+    margin: 200px auto 0;
+    padding: 200px 0 300px;
+    position: relative;
+}
+.content .perfume-main{
+    background-image: url(images/line.png);
+    width: 1500px;
+    height: 1662px;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+.content .perfume-main .perfume-maintxt{
+    position: absolute;
+    top: 0px;
+    left: 70px;
+}
+.content .perfume-main .perfume-tit{
+    display: flex;
+}
+.content .perfume-main .perfume-tit h2{
+    font-size: 45px;
+    color: #0e0e0e;
+    font-weight: 600;
+}
+.content .perfume-main .perfume-tit h2 span{
+    font-size: 45px;
+    color: #545454;
+    font-weight: 500;
+}
+.content .perfume-main .perfume-tit h3,
+.content .perfume-main .perfume-tit h3 span{
+    font-size: 30px;
+    color: #545454;
+    font-weight: 300;
+    margin-top: 20px;
+}
+.content .perfume-main .perfume-tit h2 span,
+.content .perfume-main .perfume-tit h3 span{
+    margin-left: 20px;
+}
+.content .perfume-main .perfume-tit img{
+    margin-left: 20px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+.content .perfume-main .perfume-tit img:hover{
+    transform: scale(1.05);
+}
+.content .perfume-main .perfume-maintxt .perfume-des{
+    font-size: 18px;
+    color: #545454;
+    line-height: 1.3;
+}
+.content .perfume-main .orangeimg{
+    position: absolute;
+    top: -90px;
+    right: -200px;
+}
+.content .perfume-main .top{
+    position: absolute;
+    top: 415px;
+    right: 60px;
+}
+.content .perfume-main .note-box .note-tit{
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    border-bottom: 1px solid #c6c6c6;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.content .perfume-main .note-box .note-tit h3{
+    font-size: 45px;
+    color: #0e0e0e;
+    font-weight: 600;
+}
+.content .perfume-main .note-box .note-tit .note-sub-tit h6{
+    font-size: 20px;
+    color: #818181;
+    font-weight: 300;
+    line-height: 1.4;
+}
+.content .perfume-main .note-box .note-tit .note-sub-tit h5{
+    font-size: 20px;
+    color: #545454;
+    font-weight: 500;
+    font-family: "Cormorant Upright", serif;
+}
+.content .perfume-main .note-box .note-txt{
+    font-size: 18px;
+    color: #545454;
+    line-height: 1.3;
+}
+.content .perfume-main .middle{
+    position: absolute;
+    top: 720px;
+    left: 420px;
+    text-align: end;
+}
+.content .perfume-main .middle .note-tit{
+    justify-content: end;
+}
+.content .perfume-main .base{
+    position: absolute;
+    top: 1130px;
+    right: -100px;
+}
+.content .perfume-main .img-box .orange-blossom{
+    position: absolute;
+    top: 1150px;
+    left: 244px;
+}
+.content .perfume-main .img-box .bottle{
+    position: absolute;
+    top: 1550px;
+    left: 390px;
+}
+.content .perfume-main .img-box .tree1{
+    position: absolute;
+    top: 1700px;
+    left: 150px;
+}
+.content .perfume-main .img-box .tree2{
+    position: absolute;
+    top: 1550px;
+    left: 610px;
+}
+/* ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ애니메이션ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ */
+@keyframes orange-sway {
+    0% {
+        transform: rotate(0deg) translateY(0);
+    }
+    25% {
+        transform: rotate(1.5deg) translateY(-3px);
+    }
+    50% {
+        transform: rotate(0deg) translateY(0);
+    }
+    75% {
+        transform: rotate(-1.5deg) translateY(2px);
+    }
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+    /* ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ섹션 3 애니메이션ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ */
+}
+.content .perfume-main .orangeimg {
+    transform-origin: 50% 100%;
+    animation: orange-sway 4s ease-in-out infinite;
+}
+.content .perfume-main .img-box .orange-blossom {
+    transform-origin: 50% 100%;
+    animation: orange-sway 5s ease-in-out infinite;
+}
+.content .perfume-main .img-box .tree1 {
+    transform-origin: 50% 100%;
+    animation: orange-sway 6s ease-in-out infinite;
+}
+.content .perfume-main .img-box .tree2 {
+    transform-origin: 50% 100%;
+    animation: orange-sway 5.5s ease-in-out infinite;
+}
+.content .perfume-main .img-box .chart{
+    position: absolute;
+    bottom: 250px;
+    right: -20px;
+    z-index: 1;
+}
+.content .perfume-main .img-box .orange-button{
+    position: relative;
+    height: 1500px;
+    width: 1200px;
+}
+.content .perfume-main .img-box .orange-button li {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #ffd972b9;
+    animation: orange-point 1.8s ease-in-out infinite;
+}
+.content .perfume-main .img-box .orange-button li:nth-child(1) {
+    bottom: -13px;
+    right: -13px;
+}
+.content .perfume-main .img-box .orange-button li:nth-child(2) {
+    bottom: -95px;
+    right: 160px;
+}
+.content .perfume-main .img-box .orange-button li:nth-child(3) {
+    bottom: -175px;
+    right: 160px;
+}
+.content .perfume-main .img-box .orange-button li:nth-child(4) {
+    bottom: -180px;
+    right: -14px;
+}
+/* ---------------- 페이드 인/아웃 ---------------- */
+@keyframes orange-point {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.4);
+        box-shadow:
+            0 0 4px rgba(223, 149, 76, 0.5),
+            0 0 8px rgba(242, 140, 40, 0.25),
+            0 0 15px rgba(242, 140, 40, 0.1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow:
+            0 0 6px rgba(253, 185, 117, 0.9),
+            0 0 15px rgba(250, 163, 76, 0.55),
+            0 0 28px rgba(242, 140, 40, 0.25);
+    }
+    100% {
+        opacity: 0.35;
+        transform: scale(0.4);
+        box-shadow:
+            0 0 4px rgba(236, 165, 94, 0.5),
+            0 0 8px rgba(242, 140, 40, 0.25),
+            0 0 15px rgba(242, 140, 40, 0.1);
+    }
+}
+/* ---------------------------------푸터 -------------------------*/
+footer{
+    width: 100%;
+    overflow: hidden;
+}
+.footer-bg{
+    position: relative;
+    width: 100%;
+    height: 550px;
+    background-image: url(images/footer-b.png);
+    background-repeat: no-repeat;
+    padding-top: 50px;
+}
+.footer-bg .logo{
+    margin: 0 auto;
+    width: 200px;
+}
+.footer-bg .logo img{
+    display: block;
+    width: 100%;
+}
+.footer-bg .foot-left{
+    position: absolute;
+    left: 250px;
+    top: 180px;
+    width: 550px;
+    height: 500px;
+}
+.footer-bg .foot-left img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.footer-bg .foot-center{
+    position: absolute;
+    left: 20%;
+    top: 400px;
+    width: 280px;
+    text-align: center;
+}
+.footer-bg .foot-center p{
+    font-size: 18px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    color: #c6c6c6;
+}
+.footer-bg .foot-center span{
+    font-family: "Nanum Myeongjo";
+    font-weight: 600;
+    color: #c6c6c6;
+    line-height: 1.3;
+}
+.footer-bg .foot-center .button-bk{
+    background-color: #0e0e0e;
+    width: 180px;
+    height: 70px;
+    margin: 0 auto;
+    text-align: center;
+    border: 1px solid #c6c6c6;
+    box-sizing: border-box;
+    margin-top: 50px;
+}
+.footer-bg .foot-center .button-bk .white-line{
+    background-color: #0e0e0e;
+    border: 1px solid #c6c6c6;
+    width: 165px;
+    height: 47px;
+    margin: 5px auto 0;
+    padding-top: 10px;
+}
+.footer-bg .foot-center .button-bk .white-line a{
+    color: #c6c6c6;
+}
+.footer-bg .foot-center .button-bk .white-line p{
+    font-size: 16px;
+    line-height: 1.2;
+}
+.footer-bg .foot-right{
+    position: absolute;
+    right: 15%;
+    top: 250px;
+    width: 600px;
+    text-align: right;
+}
+.footer-bg .foot-right .sns{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 50px;
+}
+.footer-bg .foot-right .sns li{
+    width: 30px;
+    height: 30px;
+}
+.footer-bg .foot-right .sns img{
+    width: 100%;
+    height: 100%;
+}
+.footer-bg .foot-right .footer-links{
+    display: flex;
+    justify-content: flex-end;
+    gap: 90px;
+}
+.footer-bg .foot-right .footer-links .link-box{
+    width: 250px;
+}
+.footer-bg .foot-right .footer-links .link-box .footer-tit{
+    margin-bottom: 30px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #c6c6c6;
+}
+.footer-bg .foot-right .footer-links .link-box li{
+    margin-bottom: 14px;
+    font-weight: 500;
+}
+.footer-bg .foot-right .footer-links .legal li{
+    margin-bottom: 30px;
+}
+.footer-bg .foot-right .footer-links .link-box a{
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #c6c6c6;
+}
+.footer-bg .foot-right .footer-links .link-box a:hover{
+    color: #6b6b6b;
+}
+/* 버튼 */
+.button-bk {
+    cursor: pointer;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+.button-bk .white-line a {
+    display: block;
+}
+.button-bk:hover {
+    transform: translateY(-6px);
+}
